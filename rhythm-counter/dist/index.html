@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f6"><meta name="description" content="跟着自己的节奏，中文语音循环报数。自选区间，滑动调速，随时暂停、继续和重置。">
+  <title>循声 · 循环报数器</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header><a class="brand" href="./" aria-label="循声首页"><span class="brand-icon" aria-hidden="true">〰</span><span>循声<span class="brand-en">RHYTHM COUNTER</span></span></a><span class="header-note">给每一次，自己的节奏</span></header>
+    <main>
+      <section class="counter-panel" aria-label="报数控制">
+        <div class="eyebrow">循环报数器 <span class="small-line"></span> 随声而动</div>
+        <h1>不赶时间，<br>跟着节奏来。</h1>
+        <div class="counter-area">
+          <div class="status" id="status" role="status"><span class="status-dot"></span><span id="statusText">准备好了</span></div>
+          <div class="dial" id="dial">
+            <svg viewBox="0 0 280 280" aria-hidden="true"><circle class="ring-bg" cx="140" cy="140" r="128"/><circle id="progress" class="ring-progress" cx="140" cy="140" r="128" pathLength="100"/></svg>
+            <div class="dial-content"><span class="current-label" id="currentLabel">从这里开始</span><strong id="number">1</strong><span id="word">一</span></div>
+          </div>
+          <div class="stats"><span>第 <b id="round">1</b> 轮</span><span class="stat-divider"></span><span id="rangeSummary">1 → 10 · 每次加 1</span></div>
+          <div class="controls"><button id="play" class="primary"><span id="playIcon" aria-hidden="true">▶</span><span id="playText">开始报数</span></button><button id="reset" class="reset" aria-label="重置到起点"><span aria-hidden="true">↺</span> 重置</button></div>
+          <p class="play-hint" id="playHint">点一下开始，让声音陪你数。</p>
+        </div>
+      </section>
+      <section class="settings-panel" aria-label="报数设置">
+        <section class="setting-block tempo">
+          <div class="section-heading"><h2><span class="section-index">01</span> 找到你的节奏</h2><span class="live-tag">播放中也可调</span></div>
+          <div class="tempo-display"><strong id="bpmValue">60</strong><span>次 / 分钟</span><span class="interval" id="interval">每 1 秒一个数</span></div>
+          <label for="speed" class="sr-only">报数速度，每分钟报数次数</label><input id="speed" type="range" min="6" max="120" step="1" value="60">
+          <div class="range-labels"><span>慢一点</span><span>快一点</span></div>
+          <div class="tempo-buttons"><button data-bpm="30">舒缓 · 30</button><button data-bpm="60" class="selected">自然 · 60</button><button data-bpm="90">轻快 · 90</button></div>
+        </section>
+        <section class="setting-block">
+          <div class="section-heading"><h2><span class="section-index">02</span> 想怎么数</h2></div>
+          <div class="presets"><button data-preset="1,10,1" class="selected">1 — 10</button><button data-preset="1,50,1">1 — 50</button><button data-preset="1,100,1">1 — 100</button><button data-preset="100,500,100">100 — 500</button></div>
+          <div class="number-inputs"><label>起点<input id="start" type="number" inputmode="numeric" min="0" max="9999" step="1" value="1"></label><span class="input-arrow" aria-hidden="true">→</span><label>终点<input id="end" type="number" inputmode="numeric" min="0" max="9999" step="1" value="10"></label><label class="step-label">每次增减<input id="step" type="number" inputmode="numeric" min="1" max="9999" step="1" value="1"></label></div>
+          <p class="sequence-preview" id="sequencePreview">一、二、三、四、五……十</p>
+          <div class="loop-row"><label for="loop"><strong>循环报数</strong><span id="loopDescription">数到终点，再从起点开始</span></label><label class="switch"><input id="loop" type="checkbox" checked aria-label="循环报数"><span></span></label></div>
+          <p class="subtle" id="editHint">改区间会从头开始；也支持倒着数。</p>
+        </section>
+        <section class="setting-block voice-block">
+          <div class="section-heading"><h2><span class="section-index">03</span> 陪你数的声音</h2><button id="audition" class="text-button">▷ 试听</button></div>
+          <label for="voice" class="sr-only">选择中文声音</label><select id="voice"><option value="">设备默认中文声音</option></select>
+          <p class="subtle">使用设备提供的中文语音。</p>
+        </section>
+      </section>
+      <div id="message" class="message" role="alert" hidden></div>
+    </main>
+    <footer><span>慢慢来，每一声都算数。</span><span>使用时保持页面打开；切换应用会自动暂停。</span></footer>
+  </div>
+  <script type="module" src="app.js?v=2"></script>
+</body>
+</html>
